@@ -1,0 +1,44 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug edit_4dgs_local_caching",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${command:python.interpreterPath}",
+            "program": "${workspaceFolder}/./src/4DGaussians/edit_4dgs_local_caching.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "cwd": "${workspaceFolder}/script",
+            "args": [
+                "-s",
+                "../data/DyNeRF/coffee_martini",
+                "-m",
+                "../output/editor_test/coffee_martini_red_shirt",
+                "--expname",
+                "coffee_martini_red_shirt",
+                "--checkpoint_path",
+                "/mnt/hdd4tb/nithira_storage/Dyanamic_eDiTor_results/coffee_martini_vaporwave",
+                "--configs",
+                "../src/4DGaussians/arguments/dynerf/coffee_martini.py",
+                "--start_checkpoint",
+                "30000",
+                "--editing_iterations",
+                "20000",
+                "--prompt",
+                "Change his shirt to a red shirt",
+                "--idx",
+                "62",
+                "--editing_flag",
+                "--write_local_log",
+                "--densification_iterations",
+                "7000",
+                "--edit_fps",
+                "1",
+                "--layer_range",
+                "0,29",
+                "--rendering_flag"
+            ]
+        }
+    ]
+}

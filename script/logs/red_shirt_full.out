@@ -1,0 +1,7 @@
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /home/nithira/lora-video/ltx-video/conda/editor/lib/python3.10/site-packages/lpips/weights/v0.1/alex.pth
+Optimizing ../output/editor_/sear_steak_red_shirt
+Output folder: ../output/editor_/sear_steak_red_shirt [14/07 12:16:50]
+Tensorboard not available: not logging progress [14/07 12:16:50]
+feature_dim: 32 [14/07 12:16:50]
+Loading trained model at iteration 14000 from pretrained checkpoint path: ../../data/DyNeRF/sear_steak/output [14/07 12:16:50]

@@ -58,6 +58,7 @@ class Scene:
         self.test_cameras = {}
         self.video_cameras = {}
         # import ipdb; ipdb.set_trace()
+        print(f"DEBUG: source_path={args.source_path}, CWD={os.getcwd()}")
         if os.path.exists(os.path.join(args.source_path, "sparse")):
             scene_info = sceneLoadTypeCallbacks["Colmap"](args.source_path, args.images, args.eval, args.llffhold)
             dataset_type="colmap"
@@ -127,18 +128,34 @@ class Scene:
         return self.video_camera
     
     def getFPSAdjustedTrainCameras(self, target_fps=1, original_fps=30, scale=1.0):
-        """
-        Returns a Subset of train_camera with FPS-adjusted sampling.
-        
-        Args:
-            target_fps: Target frames per second (default: 1)
-            original_fps: Original video FPS (default: 30)
-            scale: Resolution scale (default: 1.0)
-        
-        Returns:
-            Subset: A Subset of train_camera with indices sampled at target_fps
-        """
         fps_step = int(original_fps / target_fps)
-        total_frames = len(self.train_camera)
-        indices = list(range(0, total_frames, fps_step))
+        import re
+        from torch.utils.data import Subset
+        
+        cam_to_indices = {}
+        for idx in range(len(self.train_camera.dataset)):
+            try:
+                caminfo = self.train_camera.dataset[idx]
+                cam_id = getattr(caminfo, 'cam_id', None)
+                if cam_id is None:
+                    # Fallback if caminfo doesn't have cam_id directly (PanopticSports)
+                    cam_id = caminfo[4]
+                time = getattr(caminfo, 'time', None)
+                if time is None:
+                    time = caminfo[2]
+            except Exception:
+                # ultimate fallback
+                cam_id = self.train_camera[idx].cam_id
+                time = self.train_camera[idx].time
+                
+            cam_idx = int(re.findall(r'\d+', str(cam_id))[0])
+            cam_to_indices.setdefault(cam_idx, []).append((idx, time))
+            
+        indices = []
+        for cam_idx in sorted(cam_to_indices.keys()):
+            cam_list = cam_to_indices[cam_idx]
+            cam_list.sort(key=lambda x: x[1])  # sort by time
+            sorted_indices = [x[0] for x in cam_list]
+            indices.extend(sorted_indices[::fps_step])
+            
         return Subset(self.train_camera, indices)

@@ -1,0 +1,20 @@
+WARNING[XFORMERS]: xFormers can't load C++/CUDA extensions. xFormers was built for:
+    PyTorch 2.5.1+cu121 with CUDA 1201 (you have 2.5.1+cu118)
+    Python  3.10.16 (you have 3.10.20)
+  Please reinstall xformers (see https://github.com/facebookresearch/xformers#installing-xformers)
+  Memory-efficient attention, SwiGLU, sparse and more won't be available.
+  Set XFORMERS_MORE_DETAILS=1 for more details
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /home/nithira/lora-video/ltx-video/conda/editor/lib/python3.10/site-packages/lpips/weights/v0.1/alex.pth
+Optimizing ../output/editor_20260714_155119/coffee_martini_red_shirt
+Output folder: ../output/editor_20260714_155119/coffee_martini_red_shirt [14/07 15:51:25]
+feature_dim: 32 [14/07 15:51:25]
+Loading trained model at iteration 30000 from pretrained checkpoint path: ../src/Deformable-3D-Gaussians/output/mochi-high-five [14/07 15:51:25]
+Traceback (most recent call last):
+  File "/home/nithira/praveen/cvpr26Dynamic-eDiTor/script/../src/4DGaussians/edit_4dgs_local_caching.py", line 702, in <module>
+    train_cameras, test_cameras = training(lp.extract(args), hp.extract(args), op.extract(args), pp.extract(args), args.test_iterations, args.save_iterations, \
+  File "/home/nithira/praveen/cvpr26Dynamic-eDiTor/script/../src/4DGaussians/edit_4dgs_local_caching.py", line 556, in training
+    scene = Scene(dataset, gaussians, load_iteration=checkpoint, shuffle=False)
+  File "/home/nithira/praveen/cvpr26Dynamic-eDiTor/src/4DGaussians/scene/__init__.py", line 81, in __init__
+    assert False, "Could not recognize scene type!"
+AssertionError: Could not recognize scene type!

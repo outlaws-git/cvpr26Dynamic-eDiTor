@@ -61,6 +61,7 @@ class ModelParams(ParamGroup):
         self.checkpoint_path = ""
         self.edit_fps = 1  # FPS for editing data (30 = use all frames)
         self.layer_range = "0,29" # string format "start,end" will be parsed to tuple
+        self.square_window = True
 
         super().__init__(parser, "Loading Parameters", sentinel)
 

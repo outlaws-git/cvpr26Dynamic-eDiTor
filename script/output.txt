@@ -1,0 +1,28 @@
+feature_dim: 128
+Loading trained model at iteration 30000 from model path: ../output/editor_test/coffee_martini_red_shirt
+DEBUG: source_path=/home/nithira/praveen/cvpr26Dynamic-eDiTor/data/DyNeRF/coffee_martini, CWD=/home/nithira/praveen/cvpr26Dynamic-eDiTor/script
+meta data loaded, total image:5106
+meta data loaded, total image:6
+  0%|          | 0/5106 [00:00<?, ?it/s]100%|██████████| 5106/5106 [00:00<00:00, 332998.25it/s]
+0it [00:00, ?it/s]300it [00:00, 71518.20it/s]
+origin points, 1
+after points, 1
+Loading Training Cameras
+Loading Test Cameras
+Loading Video Cameras
+Deformation Net Set aabb [0. 0. 0.] [0. 0. 0.]
+Voxel Plane: set aabb= Parameter containing:
+tensor([[0., 0., 0.],
+        [0., 0., 0.]])
+Traceback (most recent call last):
+  File "/home/nithira/praveen/cvpr26Dynamic-eDiTor/script/test_grid.py", line 26, in <module>
+    scene = Scene(lp.extract(args), gaussians, load_iteration=30000, shuffle=False)
+  File "/home/nithira/praveen/cvpr26Dynamic-eDiTor/script/../src/4DGaussians/scene/__init__.py", line 102, in __init__
+    self.gaussians.load_ply(os.path.join(self.checkpoint_path,
+  File "/home/nithira/praveen/cvpr26Dynamic-eDiTor/script/../src/4DGaussians/scene/gaussian_model.py", line 274, in load_ply
+    plydata = PlyData.read(path)
+  File "/home/nithira/lora-video/ltx-video/conda/editor/lib/python3.10/site-packages/plyfile.py", line 401, in read
+    (must_close, stream) = _open_stream(stream, 'read')
+  File "/home/nithira/lora-video/ltx-video/conda/editor/lib/python3.10/site-packages/plyfile.py", line 481, in _open_stream
+    return (True, open(stream, read_or_write[0] + 'b'))
+FileNotFoundError: [Errno 2] No such file or directory: '../output/editor_test/coffee_martini_red_shirt/point_cloud/iteration_30000/point_cloud.ply'

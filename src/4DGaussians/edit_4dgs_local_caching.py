@@ -127,8 +127,15 @@ def init_qwen_pipeline(resgister_extended_attn=False, layer_range=None, cache_ro
         subfolder="transformer",
         quantization_config=quantization_config,
         torch_dtype=torch_dtype,
-    ).to(device)
+    )
 
+    transformer.enable_group_offload(
+        onload_device=torch.device("cuda"),
+        offload_device=torch.device("cpu"),
+        offload_type="leaf_level",
+        use_stream=True,
+        low_cpu_mem_usage=True,   # <- this
+    )
     # register custom transformer block
     if resgister_extended_attn:
         register_extended_attn(

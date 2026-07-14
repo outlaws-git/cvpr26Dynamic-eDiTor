@@ -1,0 +1,16 @@
+python ../src/4DGaussians/edit_4dgs_local_caching.py \
+    -s "../data/DyNeRF/coffee_martini" \
+    -m "../output/editor_test/coffee_martini_red_shirt" \
+    --expname "coffee_martini_red_shirt" \
+    --checkpoint_path "../src/Deformable-3D-Gaussians/output/mochi-high-five" \
+    --configs "../src/4DGaussians/arguments/dynerf/coffee_martini.py" \
+    --start_checkpoint 30000 \
+    --editing_iterations 20000 \
+    --prompt "Change his shirt to a red shirt" \
+    --idx 62 \
+    --editing_flag \
+    --write_local_log \
+    --densification_iterations 7000 \
+    --edit_fps 1 \
+    --layer_range "0,29" \
+    --rendering_flag

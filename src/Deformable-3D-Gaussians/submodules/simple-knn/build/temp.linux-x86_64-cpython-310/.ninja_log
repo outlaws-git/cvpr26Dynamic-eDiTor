@@ -1,0 +1,4 @@
+# ninja log v5
+0	10827	1783924091318573322	/home/nithira/praveen/cvpr26Dynamic-eDiTor/src/Deformable-3D-Gaussians/submodules/simple-knn/build/temp.linux-x86_64-cpython-310/simple_knn.o	3408e0f441e9dcad
+0	16493	1783924096982549320	/home/nithira/praveen/cvpr26Dynamic-eDiTor/src/Deformable-3D-Gaussians/submodules/simple-knn/build/temp.linux-x86_64-cpython-310/ext.o	5f18d8efb989c08c
+0	47969	1783924128450415206	/home/nithira/praveen/cvpr26Dynamic-eDiTor/src/Deformable-3D-Gaussians/submodules/simple-knn/build/temp.linux-x86_64-cpython-310/spatial.o	20eeb97fca61aca5

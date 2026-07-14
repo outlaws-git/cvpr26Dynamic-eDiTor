@@ -1,0 +1,4 @@
+# ninja log v5
+0	10849	1783923977723044915	/home/nithira/praveen/cvpr26Dynamic-eDiTor/src/4DGaussians/submodules/simple-knn/build/temp.linux-x86_64-cpython-310/simple_knn.o	3802c26aa54a93ab
+0	17343	1783923984215018504	/home/nithira/praveen/cvpr26Dynamic-eDiTor/src/4DGaussians/submodules/simple-knn/build/temp.linux-x86_64-cpython-310/ext.o	97dcf817f8093828
+0	48659	1783924015522890170	/home/nithira/praveen/cvpr26Dynamic-eDiTor/src/4DGaussians/submodules/simple-knn/build/temp.linux-x86_64-cpython-310/spatial.o	1edfadd6f69427e5
